@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deferred Script Demo</title>
+  <style>
+    :root {
+      --bg: radial-gradient(circle at 20% 20%, #dfe7ff 0, #f6f7fb 35%, #ffffff 70%);
+      --accent: #4a5cfb;
+      --dark: #16171f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      display: grid;
+      place-items: center;
+      padding: 32px;
+    }
+
+    .card {
+      width: min(960px, 100%);
+      background: #fff;
+      border: 1px solid #e4e7f0;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(44, 63, 140, 0.12);
+      padding: 32px 36px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 32px;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 8px 0 0;
+      color: #5b6273;
+      line-height: 1.6;
+    }
+
+    .hero {
+      display: grid;
+      gap: 16px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #eef1ff;
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .panel {
+      margin-top: 28px;
+      display: grid;
+      gap: 12px;
+      padding: 18px;
+      border: 1px dashed #d8ddf0;
+      border-radius: 12px;
+      background: #f8faff;
+    }
+
+    code {
+      background: #16171f;
+      color: #f1f3ff;
+      padding: 8px 10px;
+      border-radius: 10px;
+      display: block;
+      font-size: 13px;
+      overflow-x: auto;
+    }
+
+    .grid {
+      margin-top: 24px;
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .tile {
+      padding: 16px;
+      border: 1px solid #e8ecf6;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    }
+
+    .tile strong {
+      color: var(--accent);
+    }
+
+    .muted {
+      color: #798197;
+      margin-top: 4px;
+    }
+  </style>
+  <!-- 移除 defer 會看到頁面先白屏 3 秒：因為 slow-script.js 會同步阻塞解析與渲染 -->
+  <script src="./slow-script.js" defer></script>
+</head>
+<body>
+  <div class="card">
+    <div class="hero">
+      <div class="pill">Deferred demo</div>
+      <h1>先渲染畫面，慢腳本再執行</h1>
+      <p>這個頁面有一支會忙 3 秒的腳本。加上 <code>defer</code> 後，HTML 先被解析並渲染；拿掉它就會看到白屏，直到腳本跑完才顯示後面的內容。</p>
+    </div>
+
+    <div class="panel">
+      <div>正在載入的腳本：</div>
+      <code>&lt;script src="./slow-script.js" defer&gt;&lt;/script&gt;</code>
+      <div class="muted">提示：刪除 <code>defer</code> 重新整理，體驗阻塞渲染的差異。</div>
+    </div>
+
+    <div class="grid">
+      <div class="tile">
+        <strong>未加 defer</strong>
+        <p class="muted">HTML 解析會被腳本攔截；在腳本下載與執行完成前，後面的 DOM 也不會被建立或繪製。</p>
+      </div>
+      <div class="tile">
+        <strong>已加 defer</strong>
+        <p class="muted">解析不被阻塞，瀏覽器可先畫出可見區塊；腳本等 DOM 解析完再執行。</p>
+      </div>
+      <div class="tile">
+        <strong>使用時機</strong>
+        <p class="muted">非同步載入但又需要 DOM 的初始化腳本；若腳本與 DOM 無關，考慮放在底部或使用 async。</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
